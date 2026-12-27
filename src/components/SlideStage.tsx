@@ -83,7 +83,7 @@ async function normalizeSlideImage(
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) throw new Error(errors.prepare);
+  if (!context) { bitmap.close(); throw new Error(errors.prepare); }
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, width, height);
   const scale = Math.min(width / bitmap.width, height / bitmap.height);

@@ -153,7 +153,7 @@ export default function InspireDialog({
 
   if (typeof document === "undefined") return null;
 
-  return createPortal(
+  return (typeof document !== 'undefined' ? createPortal(
     <div
       className="inspire-dialog-backdrop"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
@@ -339,5 +339,5 @@ export default function InspireDialog({
       </section>
     </div>,
     document.body,
-  );
+  ) : null);
 }

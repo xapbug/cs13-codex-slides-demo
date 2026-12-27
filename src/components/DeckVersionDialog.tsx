@@ -429,5 +429,5 @@ export default function DeckVersionDialog({
     </div>
   );
 
-  return createPortal(modal, document.body);
+  return (typeof document !== 'undefined' ? createPortal(modal, document.body) : null);
 }

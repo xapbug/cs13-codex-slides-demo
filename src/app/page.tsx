@@ -952,7 +952,7 @@ export default function Home({ searchParams }: { searchParams?: HomeSearchParams
     }
     setInspirationSkipped(false);
     say(styleSnapshotMessage(config.template, config.requirement));
-    renderNow();
+    await renderNow();
   }
 
   /** Browse opens the popup; skip resolves the step with the default style. */
@@ -1023,7 +1023,7 @@ export default function Home({ searchParams }: { searchParams?: HomeSearchParams
       setBusy(false);
       return;
     }
-    renderNow();
+    await renderNow();
   }
 
   // ---------------- step 5: render ----------------
