@@ -1,0 +1,9 @@
+{
+  "self_heal_alloc_tsx_createimagebitmap": {
+    "action_name": "createImageBitmap",
+    "language": "tsx",
+    "acquire_op": "createImageBitmap",
+    "charge_delta": 1,
+    "category": "SelfHealed_CustomAllocator"
+  }
+}
