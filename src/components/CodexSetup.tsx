@@ -93,7 +93,7 @@ export default function CodexSetup({ onClose }: { onClose: () => void }) {
 
   if (!mounted) return null;
 
-  return createPortal(
+  return (typeof document !== 'undefined' ? createPortal(
     <div
       className="codex-setup-backdrop"
       role="dialog"
@@ -214,5 +214,5 @@ export default function CodexSetup({ onClose }: { onClose: () => void }) {
       </div>
     </div>,
     document.body,
-  );
+  ) : null);
 }

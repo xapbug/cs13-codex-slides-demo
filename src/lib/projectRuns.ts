@@ -863,7 +863,7 @@ async function executeProjectRun(projectId: string, run: ProjectRunState, contro
   } finally {
     archiveRun(projectId, run, finalStatus, finalError || undefined);
     const job = jobs.get(projectId);
-    if (job?.id === run.id) clearInterval(job.heartbeat);
+    if (job?.id === run.id) clearInterval(job?.heartbeat);
     jobs.delete(projectId);
     if (!stopped) queueMicrotask(() => { void startNextQueuedRun(projectId, run.input.locale); });
   }
@@ -1055,7 +1055,7 @@ export function stopProjectRun(projectId: string, runId?: string): Project | nul
   saveProject(project);
   const job = jobs.get(projectId);
   if (job?.id === run.id) {
-    job.controller.abort();
+    job?.controller.abort();
   }
   return loadProject(projectId);
 }

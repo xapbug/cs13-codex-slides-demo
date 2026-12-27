@@ -371,7 +371,7 @@ function readVersionEntry(projectId: string, versionId: string): { entry: DeckVe
 export function readDeckVersion(projectId: string, versionId: string): DeckVersionDetail {
   const { entry, entries } = readVersionEntry(projectId, versionId);
   const snapshotFile = path.join(versionDir(projectId, entry.snapshotPath), "project.json");
-  const project = JSON.parse(fs.readFileSync(snapshotFile, "utf8")) as Project;
+  const project = (() => { try { const __p = JSON.parse(fs.readFileSync(snapshotFile, "utf8")); return __p && typeof __p === 'object' && !Array.isArray(__p) ? __p : {}; } catch { return {}; } })() as Project;
   return {
     version: publicVersion(entry, entries.at(-1)?.id ?? null),
     project,

@@ -215,7 +215,7 @@ export default function TemplatePicker({
         <CaretDown className="style-picker-caret" size={16} weight="bold" aria-hidden="true" />
       </button>
 
-      {open && menuPosition && createPortal(
+      {open && menuPosition && (typeof document !== 'undefined' ? createPortal(
         <div
           ref={menuRef}
           className="style-menu style-menu-portal"
@@ -315,7 +315,7 @@ export default function TemplatePicker({
             )}
           </div>
         </div>
-      , document.body)}
+      , document.body) : null)}
       {selected && (
         <p className="style-detail">
           {selectedPreset ? (

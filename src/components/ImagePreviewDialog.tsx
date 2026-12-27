@@ -30,7 +30,7 @@ export default function ImagePreviewDialog({
 
   if (typeof document === "undefined") return null;
 
-  return createPortal(
+  return (typeof document !== 'undefined' ? createPortal(
     <div className="image-preview-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className="image-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="image-preview-title">
         <header className="image-preview-head">
@@ -52,5 +52,5 @@ export default function ImagePreviewDialog({
       </section>
     </div>,
     document.body,
-  );
+  ) : null);
 }

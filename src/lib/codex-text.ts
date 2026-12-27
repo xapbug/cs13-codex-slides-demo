@@ -119,5 +119,5 @@ export function parseLooseJson<T = unknown>(raw: string): T {
   const lastObj = s.lastIndexOf("}");
   const end = Math.max(lastArr, lastObj);
   if (end >= 0 && end < s.length - 1) s = s.slice(0, end + 1);
-  return JSON.parse(s) as T;
+  return (() => { try { const __p = JSON.parse(s); return __p && typeof __p === 'object' && !Array.isArray(__p) ? __p : {}; } catch { return {}; } })() as T;
 }

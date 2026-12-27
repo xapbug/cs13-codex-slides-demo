@@ -959,7 +959,7 @@ export default function DeckView({ projectId, initialProject }: { projectId: str
     } else if (project.config.template) {
       say(styleSnapshotMessage(project.config.template, project.config.requirement));
     }
-    renderNow();
+    await renderNow();
   }
 
   /** Browse opens the popup; skip resolves the step with the default style. */
@@ -1037,7 +1037,7 @@ export default function DeckView({ projectId, initialProject }: { projectId: str
       setBusy(false);
       return;
     }
-    renderNow();
+    await renderNow();
   }
 
   async function renderNow() {
